@@ -1,10 +1,9 @@
-/* @font-face pendiente: alojar IBM Plex (OFL) en assets/fonts/ y descomentar.
 @font-face {
   font-family: "IBM Plex Mono";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../assets/fonts/ibm-plex-mono-400.woff2") format("woff2");
+  src: url("../assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
 }
 
 @font-face {
@@ -12,7 +11,7 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("../assets/fonts/ibm-plex-mono-600.woff2") format("woff2");
+  src: url("../assets/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2");
 }
 
 @font-face {
@@ -20,7 +19,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../assets/fonts/ibm-plex-sans-400.woff2") format("woff2");
+  src: url("../assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
 }
 
 @font-face {
@@ -28,9 +27,8 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("../assets/fonts/ibm-plex-sans-600.woff2") format("woff2");
+  src: url("../assets/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
 }
-*/
 
 :root {
   --color-bg: #05070a;
