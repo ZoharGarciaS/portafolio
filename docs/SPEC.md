@@ -77,8 +77,6 @@ Además: encabezado fijo y pie de página.
 3. **Flujos de trabajo** — "Procesos de punta a punta que conectan a tu equipo y tus herramientas para que el trabajo avance solo."
 - Línea final: "También doy charlas y talleres sobre tecnología." → enlaza a `#trayectoria`.
 
-`[PENDIENTE: Zohar confirma o ajusta las tres descripciones]`
-
 **Criterios de aceptación:**
 - [ ] Cada servicio tiene su símbolo geométrico propio (ver DESIGN.md) con `aria-hidden="true"`.
 - [ ] No se usa una fila de tres tarjetas idénticas: la composición sigue el flujo.
@@ -106,19 +104,20 @@ Además: encabezado fijo y pie de página.
 1. **VitalSense** — Inspirómetro incentivo digital de bajo costo, desarrollado por el Equipo Jaguar (UNAN-Managua). Prototipo educativo con ESP32, sensor de presión, pantalla OLED y monitor web.
    - Enlace: https://vitalsense-three.vercel.app/
    - Etiquetas: ESP32 · Hardware · Web · Salud
-   - Rol de Zohar: `[PENDIENTE]`
+   - Rol de Zohar: Mentora
    - Aviso visible: "Prototipo educativo; no es un dispositivo clínico validado."
-2. **YIRA** — Monitoreo de la salud de la tripulación, "desde la Tierra hasta Marte".
+2. **YIRA** — Plataforma inteligente de monitoreo y asistencia para astronautas, basada en IA, IoT y gemelos digitales. Desarrollada para el NASA Space Apps Challenge 2026.
    - Enlace: https://yira-beta.vercel.app/
-   - Descripción completa, etiquetas y rol de Zohar: `[PENDIENTE]`
+   - Etiquetas: AI · IoT · Digital Twins · HealthTech · SpaceTech · Python
+   - Rol de Zohar: Hardware & IoT Lead
 3. **Este sitio** — Portafolio construido con Vibe Coding: especificación, Skills, MCP y validación humana con Grok Build.
    - Enlace al repositorio: https://github.com/ZoharGarciaS/portafolio
    - Etiquetas: HTML · CSS · JavaScript · IA
 
 **Criterios de aceptación:**
 - [ ] Cada entrada muestra nombre, descripción, etiquetas y enlace.
-- [ ] Los enlaces externos abren en pestaña nueva con `rel="noopener noreferrer"` e indican que son externos.
-- [ ] Las imágenes, si se usan, tienen texto alternativo y dimensiones declaradas. `[PENDIENTE: capturas de cada proyecto]`
+- [ ] Los enlaces externos abren en pestaña nueva con `rel="noopener noreferrer"`, muestran el icono ↗ (`aria-hidden="true"`) y el texto solo para lectores de pantalla "(abre en una pestaña nueva)".
+- [ ] Las imágenes, si se usan, tienen texto alternativo y dimensiones declaradas.
 
 ### 5.5 Nodo 05 — Trayectoria
 
@@ -126,9 +125,9 @@ Además: encabezado fijo y pie de página.
 
 *Comunidad y docencia*
 - **AWS Student Builder Group Leader** — UNAN-Managua
-- **CS50 Harvard–Nicaragua** — `[PENDIENTE: rol exacto y año]`
-- **Talleres de microcontroladores** — `[PENDIENTE: dónde y cuándo]`
-- **Speaker, WordCamp Managua 2026** — `[PENDIENTE: título de la charla]`
+- **CS50 Harvard–Nicaragua** — Staff
+- **Talleres de microcontroladores** — Facilitadora/Mentor
+- **Speaker, WordCamp Managua 2026** — De página web a plataforma inteligente: WordPress conectado con IA y automatización
 
 *Formación y certificaciones*
 - **CS50x** — Harvard University, 2024. Enlace de verificación: https://cs50.harvard.edu/certificates/4b2c29c2-92d4-447b-a47e-679cc1b29f9a
