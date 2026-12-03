@@ -74,4 +74,59 @@
   }, { passive: true });
 
   updateCurrent();
+
+  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var nodes = Array.prototype.slice.call(document.querySelectorAll("main > .node"));
+  var hero = document.getElementById("inicio");
+
+  function drawNode(node) {
+    node.classList.add("is-drawn");
+  }
+
+  if (motionQuery.matches) {
+    nodes.forEach(drawNode);
+  } else if ("IntersectionObserver" in window) {
+    var flowObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          drawNode(entry.target);
+          flowObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -15% 0px", threshold: 0 });
+
+    nodes.forEach(function (node) {
+      if (node !== hero) {
+        flowObserver.observe(node);
+      }
+    });
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        if (hero) {
+          drawNode(hero);
+        }
+      });
+    });
+  } else {
+    nodes.forEach(drawNode);
+  }
+
+  var contactAction = document.getElementById("contacto-accion");
+
+  if (contactAction) {
+    var address = ["garcia", "brisa2007"].join("") + String.fromCharCode(64) + ["gmail", "com"].join(".");
+    var mailLink = document.createElement("a");
+    var arrow = document.createElement("span");
+
+    mailLink.className = "button";
+    mailLink.href = "mailto:" + address;
+    mailLink.appendChild(document.createTextNode("Escríbeme "));
+    arrow.className = "button-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "→";
+    mailLink.appendChild(arrow);
+    contactAction.textContent = "";
+    contactAction.appendChild(mailLink);
+  }
 })();

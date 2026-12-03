@@ -171,8 +171,11 @@ body {
   color: var(--color-text);
 }
 
-.button {
+.header-bar > .button {
   order: 3;
+}
+
+.button {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -240,16 +243,21 @@ body {
 }
 
 .node {
+  --node-pad: var(--space-7);
+  --rail-inset: var(--space-4);
+  position: relative;
   min-height: 70vh;
   border-bottom: 1px solid var(--color-line);
   scroll-margin-top: 6.5rem;
 }
 
 .node-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-4);
-  padding: var(--space-7) var(--space-4);
+  padding: var(--node-pad) var(--rail-inset);
 }
 
 .node-label,
@@ -259,6 +267,7 @@ body {
 }
 
 .node-label {
+  align-self: start;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -269,10 +278,13 @@ body {
 }
 
 .node-mark {
+  position: relative;
+  z-index: 1;
   width: 14px;
   height: 14px;
   flex: none;
   border: 1px solid var(--color-line-strong);
+  background: var(--color-bg);
 }
 
 .node h2 {
@@ -342,6 +354,24 @@ body {
   .footer-links {
     margin-left: 0;
   }
+
+  #inicio {
+    --node-pad: var(--space-3);
+    --rail-inset: var(--space-3);
+  }
+
+  #inicio .node-body {
+    gap: var(--space-3);
+  }
+
+  #inicio .lede {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .node h2 {
+    padding-left: calc(14px + var(--space-2));
+  }
 }
 
 @media (min-width: 768px) {
@@ -377,8 +407,281 @@ body {
     order: 3;
   }
 
-  .button {
+  .header-bar > .button {
     order: 4;
+  }
+}
+
+.node-rail {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--node-pad) + 14px);
+  bottom: calc((var(--space-7) + 1px) * -1);
+  left: calc((100% - min(100% - (2 * var(--gutter)), var(--container))) / 2 + var(--rail-inset) + 7px);
+  width: 2px;
+  pointer-events: none;
+}
+
+.flow-connector {
+  display: block;
+  overflow: visible;
+}
+
+.node-rail .flow-connector {
+  width: 2px;
+  height: 100%;
+}
+
+.flow-connector path {
+  fill: none;
+  stroke: var(--color-blue-500);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.node.is-drawn .flow-connector path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 800ms ease-out;
+}
+
+.node.is-drawn .node-mark {
+  border-color: var(--color-blue-500);
+  background: var(--color-blue-500);
+  transition: background-color 200ms ease-out, border-color 200ms ease-out;
+}
+
+.node-body {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+  padding-left: calc(14px + var(--space-2));
+}
+
+.node-body > * {
+  margin: 0;
+}
+
+.hero-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+}
+
+.lede {
+  max-width: 65ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.meta,
+.pending,
+.notice {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.meta,
+.pending,
+.external-hint {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.node h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  line-height: var(--leading-tight);
+}
+
+.node a:not(.button) {
+  color: var(--color-blue-300);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.node a:not(.button):hover {
+  color: var(--color-blue-400);
+}
+
+.symbol {
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+
+.service-list {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  align-items: start;
+  max-width: 62ch;
+}
+
+.service h3 {
+  align-self: center;
+}
+
+.service p {
+  grid-column: 2;
+}
+
+.talks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 65ch;
+}
+
+.steps {
+  display: grid;
+  gap: 0;
+  max-width: 65ch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  column-gap: var(--space-4);
+  padding-bottom: var(--space-5);
+}
+
+.steps li:last-child {
+  padding-bottom: 0;
+}
+
+.steps .node-mark {
+  margin-top: 0.35rem;
+}
+
+.step-link {
+  position: absolute;
+  top: calc(0.35rem + 14px);
+  bottom: -0.35rem;
+  left: 6px;
+  width: 2px;
+  height: auto;
+}
+
+.steps h3 + p {
+  margin-top: var(--space-2);
+}
+
+.projects {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.project {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 65ch;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+.project > * {
+  margin: 0;
+}
+
+.tags,
+.track-list,
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-line-strong);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+.track {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 65ch;
+}
+
+.track-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.contact-links {
+  gap: var(--space-4);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 768px) {
+  #inicio {
+    --node-pad: var(--space-7);
+  }
+
+  .hero-title {
+    max-width: 16ch;
+    font-size: var(--text-hero);
+  }
+
+  .node-body {
+    grid-column: 4 / 13;
+    padding-left: 0;
+  }
+
+  #inicio .node-body {
+    grid-column: 1 / -1;
+    padding-left: calc(14px + var(--space-3));
+  }
+
+  .service:nth-child(2) {
+    margin-left: 12%;
+  }
+
+  .service:nth-child(3) {
+    margin-left: 24%;
   }
 }
 
@@ -388,6 +691,19 @@ body {
   }
 
   .button-arrow {
+    transition: none;
+  }
+
+  .flow-connector path,
+  .node.is-drawn .flow-connector path {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .node-mark,
+  .node.is-drawn .node-mark {
+    border-color: var(--color-blue-500);
+    background: var(--color-blue-500);
     transition: none;
   }
 }
