@@ -4,11 +4,15 @@
   var nav = document.getElementById("site-nav");
   var sections = Array.prototype.slice.call(document.querySelectorAll("main > section[id]"));
   var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var isEnglish = document.documentElement.lang === "en";
+  var menuLabel = isEnglish ? "Menu" : "Menú";
+  var closeLabel = isEnglish ? "Close" : "Cerrar";
+  var writeLabel = isEnglish ? "Write to me " : "Escríbeme ";
 
   function setMenu(open) {
     header.setAttribute("data-menu", open ? "open" : "closed");
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    toggle.textContent = open ? "Cerrar" : "Menú";
+    toggle.textContent = open ? closeLabel : menuLabel;
   }
 
   toggle.addEventListener("click", function () {
@@ -121,7 +125,7 @@
 
     mailLink.className = "button";
     mailLink.href = "mailto:" + address;
-    mailLink.appendChild(document.createTextNode("Escríbeme "));
+    mailLink.appendChild(document.createTextNode(writeLabel));
     arrow.className = "button-arrow";
     arrow.setAttribute("aria-hidden", "true");
     arrow.textContent = "→";
